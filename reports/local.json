@@ -1,0 +1,15 @@
+{
+  "target": "http://127.0.0.1:8000",
+  "started_at": "2026-12-24T15:35:51.410702Z",
+  "duration_seconds": 3.31,
+  "findings": [
+    {
+      "check_name": "security_headers",
+      "severity": "INFO",
+      "title": "Check Error (security_headers)",
+      "description": "Failed to complete check: All connection attempts failed",
+      "recommendation": "Verify target reachability and SSL configuration.",
+      "evidence": null
+    }
+  ]
+}

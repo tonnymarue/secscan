@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecScan Report - https://example.com</title>
+    <style>
+        body { font-family: system-ui, -apple-system, san-serif; background: #0f172a; color: #e2e8f0 margin: 0; padding: 2rem; }
+        .container {max-width: 1100px; margin: 0 auto; }
+        .summary { background: #1e293b; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: centre; }
+        .score { font-size: 2rem; font-weight: 700; color: #dc2626; }
+        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+        th, td { padding: 0.9rem 1 rem; text-align: left; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+        .badge { color: #fff; padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+        .desc { color: #94a3b8; font-size: 0.85rem; margin-top: 0.25rem; }
+        .evidence { background: #cbd5e1; font-size: 0.85rem; margin-top: 0.35rem; }
+        code { background: #0f172a; padding: 0.1rem 0.35rem; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="summary">
+            <div>
+                <h1 style="margin:0 0 0.4rem 0;">SecScan Report</h1>
+                <div><strong>Target:</strong> https://example.com</div>
+                <div>strong>Duration:</strong> 2.01s &bull; <strong>Findings:</strong> 6</div>
+                <div><strong>Timestamp (UTC):</strong> @Y-12-27 13:19:15</div>
+            </div>
+            <div class="score">55/100</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:110px;">Severity</th>
+                    <th style="width:150px;">Check</th>
+                    <th>Finding</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+            <tr>
+                <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                <td>security_headers</td>
+                <td>
+                    <strong>Missing HSTS Header</strong>
+                    <div class="desc">The response from https://example.com is missing &#x27;strict-transport-security&#x27;.</div>
+                    
+                </td>
+                <td>Add &#x27;Strict-Transport-Security: max-age=31536000; includeSubDomains&#x27;.</td>
+            </tr>
+            
+
+            <tr>
+                <td><span class="badge" style="background:#ca8a04">MEDIUM</span></td>
+                <td>security_headers</td>
+                <td>
+                    <strong>Missing Content-Security-Policy (CSP)</strong>
+                    <div class="desc">The response from https://example.com is missing &#x27;content-security-policy&#x27;.</div>
+                    
+                </td>
+                <td>Define a CSP header to mitigate XSS and data injection attacks.</td>
+            </tr>
+            
+
+            <tr>
+                <td><span class="badge" style="background:#ca8a04">MEDIUM</span></td>
+                <td>security_headers</td>
+                <td>
+                    <strong>Missing X-Frame-Options</strong>
+                    <div class="desc">The response from https://example.com is missing &#x27;x-frame-options&#x27;.</div>
+                    
+                </td>
+                <td>Set to &#x27;DENY&#x27; or &#x27;SAMEORIGIN&#x27; to prevent clickjacking.</td>
+            </tr>
+            
+
+            <tr>
+                <td><span class="badge" style="background:#0284c7">LOW</span></td>
+                <td>security_headers</td>
+                <td>
+                    <strong>Missing X-Content-Type-Options</strong>
+                    <div class="desc">The response from https://example.com is missing &#x27;x-content-type-options&#x27;.</div>
+                    
+                </td>
+                <td>Set to &#x27;nosniff&#x27; to prevent MIME-type sniffing.</td>
+            </tr>
+            
+
+            <tr>
+                <td><span class="badge" style="background:#64748b">INFO</span></td>
+                <td>security_headers</td>
+                <td>
+                    <strong>Server Header Exposed</strong>
+                    <div class="desc">The server discloses its software/version in the HTTP response.</div>
+                    <div class='evidence'><strong>Evidence:</strong> <code>Server: cloudflare</code></div>
+                </td>
+                <td>Suppress or generalize the &#x27;Server&#x27; header in prduction.</td>
+            </tr>
+            
+
+            <tr>
+                <td><span class="badge" style="background:#64748b">INFO</span></td>
+                <td>ssl_tls</td>
+                <td>
+                    <strong>Check Error (ssl_tls)</strong>
+                    <div class="desc">Failed to complete check: &#x27;ParseResult&#x27; object has no attribute &#x27;schemed&#x27;</div>
+                    
+                </td>
+                <td>Verify target reachability and SSL configuration.</td>
+            </tr>
+            
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
